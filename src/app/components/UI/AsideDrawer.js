@@ -37,7 +37,9 @@ export default function TemporaryDrawer() {
                 onClick={() =>
                   router.push(
                     `${
-                      text === 'Top-Powers' ? text.toLocaleLowerCase() : 'text'
+                      text === 'Top-Powers'
+                        ? '/heroes/' + text.toLocaleLowerCase()
+                        : '/' + text.toLocaleLowerCase()
                     } `
                   )
                 }

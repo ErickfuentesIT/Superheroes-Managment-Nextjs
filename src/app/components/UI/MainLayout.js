@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import AsideDrawer from './../UI/AsideDrawer';
 import Grid from '@mui/material/Grid';
 
-export default function MainLayout({ children }) {
+export default function MainLayout({ children, title }) {
   return (
     <Box
       sx={{
@@ -23,7 +23,7 @@ export default function MainLayout({ children }) {
             <AsideDrawer />
           </Grid>
           <Grid size={12} sx={{ display: 'flex', justifyContent: 'center' }}>
-            <h1 style={{ color: 'white' }}>SUPERHEROES</h1>
+            <h1 style={{ color: 'white' }}>{title}</h1>
           </Grid>
         </Grid>
 

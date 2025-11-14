@@ -1,9 +1,9 @@
-import GridHeroes from './../components/common/GridHeroes';
-import MainLayout from './../components/UI/MainLayout';
+import GridHeroes from './../../components/common/GridHeroes';
+import MainLayout from './../../components/UI/MainLayout';
 
 export default function page() {
   return (
-    <MainLayout>
+    <MainLayout title="Superheroes">
       <GridHeroes />
     </MainLayout>
   );
