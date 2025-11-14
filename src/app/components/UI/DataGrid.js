@@ -2,54 +2,69 @@
 
 import { DataGrid } from '@mui/x-data-grid';
 import Paper from '@mui/material/Paper';
-import { useState } from 'react';
+import LoadingCircle from './LoadingCircle';
+import { Button, Stack } from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import SideFormDrawer from '../common/SideFormDrawer';
+import PowerForm from './../powers/PowerForm';
+
+import { usePowers } from './../../hooks/usePowers';
 
 const columns = [
   { field: 'id', headerName: 'ID', width: 70 },
-  { field: 'firstName', headerName: 'First name', width: 130 },
-  { field: 'lastName', headerName: 'Last name', width: 130 },
+  { field: 'heroId', headerName: 'ID Hero', width: 70 },
+  { field: 'name', headerName: 'Name', width: 150 },
   {
-    field: 'age',
-    headerName: 'Age',
-    type: 'number',
-    width: 90,
-  },
-  {
-    field: 'fullName',
-    headerName: 'Full name',
+    field: 'description',
+    headerName: 'Description',
     description: 'This column has a value getter and is not sortable.',
     sortable: false,
-    width: 160,
-    valueGetter: (value, row) => `${row.firstName || ''} ${row.lastName || ''}`,
+    width: 300,
+  },
+  {
+    field: 'actions',
+    headerName: 'Actions',
+    width: 175,
+    sortable: false,
+    disableColumnMenu: true,
+    renderCell: (params) => {
+      return (
+        <Stack
+          direction="row"
+          spacing={2}
+          alignItems="center"
+          sx={{ height: '100%' }}
+        >
+          <SideFormDrawer btnVariant="contained" icon={<EditIcon />}>
+            <PowerForm power={params.row} />
+          </SideFormDrawer>
+          <Button variant="outlined" color="error">
+            <DeleteIcon />
+          </Button>
+        </Stack>
+      );
+    },
   },
 ];
 
-const rows = [
-  { id: 1, lastName: 'Snow', firstName: 'Jon', age: 35 },
-  { id: 2, lastName: 'Lannister', firstName: 'Cersei', age: 42 },
-  { id: 3, lastName: 'Lannister', firstName: 'Jaime', age: 45 },
-  { id: 4, lastName: 'Stark', firstName: 'Arya', age: 16 },
-  { id: 5, lastName: 'Targaryen', firstName: 'Daenerys', age: null },
-  { id: 6, lastName: 'Melisandre', firstName: null, age: 150 },
-  { id: 7, lastName: 'Clifford', firstName: 'Ferrara', age: 44 },
-  { id: 8, lastName: 'Frances', firstName: 'Rossini', age: 36 },
-  { id: 9, lastName: 'Roxie', firstName: 'Harvey', age: 65 },
-];
-
-const paginationModel = { page: 0, pageSize: 5 };
+const paginationModel = { page: 0, pageSize: 10 };
 
 export default function DataTable() {
-  const [powers, setPowers] = useState([]);
+  const { powers, isLoading } = usePowers();
+
   return (
-    <Paper sx={{ height: 400, width: '100%' }}>
-      <DataGrid
-        rows={rows}
-        columns={columns}
-        initialState={{ pagination: { paginationModel } }}
-        pageSizeOptions={[5, 10]}
-        checkboxSelection
-        sx={{ border: 0 }}
-      />
+    <Paper sx={{ height: { xs: 300, md: 400, lg: 500 }, width: '100%' }}>
+      {isLoading ? (
+        <LoadingCircle />
+      ) : (
+        <DataGrid
+          rows={powers}
+          columns={columns}
+          initialState={{ pagination: { paginationModel } }}
+          pageSizeOptions={[10, 20]}
+        />
+      )}
     </Paper>
   );
 }
